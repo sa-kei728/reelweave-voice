@@ -11,8 +11,10 @@ Tuning of the voice. It turns a script into a voice that is easy to listen to as
 
 ## Data passed on
 
-- **Takes:** the script, a dictionary of readings, and the settings of the voice
-- **Gives:** audio files, the length of each sentence, and the values used for the tuning
+- **Takes:** the script, the terms and readings, and the settings of the voice
+- **Gives:** the voice (number of the sentence, audio file, real length, and the values used for the tuning)
+
+It also runs with only the script: the terms and readings and the settings of the voice may be missing. A person writes the settings of the voice, and they belong to the speaker of the script with the same name. The form of all this data is decided in [core](https://github.com/sa-kei728/reelweave-core/blob/main/docs/data.md), in Japanese.
 
 ## Required (rough draft)
 
