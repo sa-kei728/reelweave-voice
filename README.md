@@ -18,9 +18,7 @@ It also runs with only the script: the terms and readings and the settings of th
 
 ## Required (rough draft)
 
-1. Return the voice and its length for a text.
-2. Make readings, accents, pauses, and intonation adjustable.
-3. Make it possible to compare the same sentence with and without tuning.
+The voice and its length for each sentence. Only the speed and the pause between sentences change automatically. A person can set the rest, and can compare the result with the voice without tuning. The [requirements](docs/requirements.md) have the details, and what to check with the sample made by hand.
 
 ## Not in scope
 
@@ -31,8 +29,8 @@ It also runs with only the script: the terms and readings and the settings of th
 
 | To decide | How to decide it |
 |---|---|
-| Values of the tuning that suit Japanese | The research "Tuning of synthetic Japanese speech" |
-| Engines other than VOICEVOX | Decide after comparing them by ear |
+| Values of the tuning that suit Japanese | Start from the provisional values in the [requirements](docs/requirements.md), and decide with the sample made by hand and the research "Tuning of synthetic Japanese speech" |
+| Engines other than VOICEVOX | The listening test had no sentence that a video could not use, so go on with VOICEVOX. If the sample has one, try AivisSpeech first |
 
 ## Rules for a wrapper
 
