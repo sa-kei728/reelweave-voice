@@ -94,6 +94,7 @@ python3 scripts/check_docs.py
 
 ## ドキュメント
 
+- [声の聞き比べ](docs/ja/listening-test.md)
 - [開発ツール](docs/ja/tools.md)
 - [エージェントハーネス](docs/ja/harness.md)
 - [開発と保守のルール](docs/ja/rules.md)

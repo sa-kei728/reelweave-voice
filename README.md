@@ -94,6 +94,7 @@ Instructions for coding agents are in [AGENTS.md](AGENTS.md).
 
 ## Documentation
 
+- [Listening test of the voice](docs/listening-test.md)
 - [Development tools](docs/tools.md)
 - [Agent harness](docs/harness.md)
 - [Rules of development and maintenance](docs/rules.md)
