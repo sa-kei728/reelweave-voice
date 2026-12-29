@@ -67,7 +67,7 @@ Only the candidates for the listening test were checked. Before another voice is
 
 | Voice | Use | Credit | Main things not allowed | Source |
 |---|---|---|---|---|
-| Shikoku Metan (四国めたん), Kyushu Sora (九州そら) | Commercial and non-commercial use are both allowed | One for each voice, such as `VOICEVOX:四国めたん` | Anything against public order and morals. Political or religious activity. The aim of criticizing or supporting a certain person or group. Content that misleads on purpose | [Terms of the voices](https://zunko.jp/con_ongen_kiyaku.html) |
+| Zundamon (ずんだもん), Shikoku Metan (四国めたん), Kyushu Sora (九州そら) | Commercial and non-commercial use are both allowed | One for each voice, such as `VOICEVOX:ずんだもん` | Anything against public order and morals. Political or religious activity. The aim of criticizing or supporting a certain person or group. Content that misleads on purpose | [Terms of the voices](https://zunko.jp/con_ongen_kiyaku.html) |
 | Kasukabe Tsumugi (春日部つむぎ) | Commercial and non-commercial use are both allowed | `VOICEVOX:春日部つむぎ` | Defamation. Offending other people or violating their rights. Anything related to a certain ideology or group. Giving out copies, and claiming the voice as your own work | [Terms](https://tsumugi-official.studio.site/rule) |
 
 These are the conditions of the voices only. The pictures of the characters have other terms.
