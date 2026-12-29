@@ -2,7 +2,7 @@
 
 [日本語](ja/requirements.md)
 
-A rough draft written from the results of the listening test. [Decided] is what the owner of the repository decided, [result] is what the listening test showed, and [guess] is what nobody has checked yet. No code is written until the owner has seen the sample made by hand and decided to go on ([D-2 of reelweave-core](https://github.com/sa-kei728/reelweave-core/blob/main/docs/decisions/D-2.md), in Japanese).
+A rough draft written from the results of the listening test. The owner of the repository accepted it on 2026-12-30 ([D-12](decisions/D-12.md), in Japanese). [Decided] is what the owner of the repository decided, [result] is what the listening test showed, and [guess] is what nobody has checked yet. Only the draft was accepted: guesses and provisional numbers are not known to be right until the sample made by hand has checked them. No code is written until the owner has seen the sample made by hand and decided to go on ([D-2 of reelweave-core](https://github.com/sa-kei728/reelweave-core/blob/main/docs/decisions/D-2.md), in Japanese).
 
 ## Concept
 

@@ -2,7 +2,7 @@
 
 [English](../requirements.md)
 
-聞き比べの結果から書いた粗案です。【決定】はリポジトリの持ち主が決めたこと、【結果】は聞き比べで分かったこと、【推測】はまだ確かめていないことです。コードは、手作りの見本を見て進むと決めるまで作りません([reelweave-coreのD-2](https://github.com/sa-kei728/reelweave-core/blob/main/docs/decisions/D-2.md))。
+聞き比べの結果から書き、リポジトリの持ち主が2026-12-30に認めた粗案です([D-12](../decisions/D-12.md))。【決定】はリポジトリの持ち主が決めたこと、【結果】は聞き比べで分かったこと、【推測】はまだ確かめていないことです。認めたのは案であり、【推測】と「仮」の数字は、手作りの見本で確かめるまで正しいとは言えません。コードは、手作りの見本を見て進むと決めるまで作りません([reelweave-coreのD-2](https://github.com/sa-kei728/reelweave-core/blob/main/docs/decisions/D-2.md))。
 
 ## 考え方
 
