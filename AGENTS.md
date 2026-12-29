@@ -4,16 +4,14 @@
 
 ## Project
 
-<!-- One or two sentences: what this project is, and the main technologies. -->
+reelweave-voice is one part of reelweave, a set of tools for making videos out of recordings. Tuning of the voice. It turns a script into a voice that is easy to listen to as Japanese. There is no code yet: start from the rough draft of the requirements in `README.md`, and from `docs/architecture.md` of the repository `reelweave`.
+
+Keep everything here fit for a public repository, also in commits, issues, and pull requests: no personal data, no information about an employer, and no links that only the owner can open. Never commit recordings, music, or images of games.
 
 ## Commands
 
-<!-- Fill in the exact commands. Remove the ones that do not apply. -->
+<!-- Add setup, build, test, and lint when they exist. -->
 
-- Setup:
-- Build:
-- Test:
-- Lint and format:
 - Check documents: `python3 scripts/check_docs.py`
 
 ## Working rules
@@ -63,8 +61,7 @@ A link leads to the details in `docs/rules.md`, which lists every rule. Read the
 
 ## Documentation
 
-<!-- Name the documents that are in one language only, such as `docs/decisions/`. The rules below are for all others. -->
-
+- `docs/decisions/` is in Japanese only. The rules below are for all others.
 - English is the source of truth: `README.md` and the documents in `docs/` and its subfolders, such as `docs/interfaces/`.
 - Japanese translations are `README.ja.md` and the documents in `docs/ja/`, with the same subfolders and file names as the English documents.
 - When you change a document, update its translation in the same change.

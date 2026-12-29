@@ -325,10 +325,10 @@ python3 scripts/setup_github.py --check  # 比べるだけで、何も変えな�
 
 テンプレートには、ほかのプロジェクトからもルールが加わります。エージェントは、作業を始めるときと、次のタスクに入る前に、新しいものがないかを確かめます。
 
-取り込みが済んでいるテンプレートのコミット: `COMMIT`
+取り込みが済んでいるテンプレートのコミット: `d3311e3ee2882cfa14e5d4f46385e0d92e5c3b30ae7a3e8729a6cbce20de48b9`
 
 ```sh
-gh api repos/sa-kei728/AgentDevelopment/compare/COMMIT...main --jq '.commits[].commit.message, .files[].filename'
+gh api repos/sa-kei728/AgentDevelopment/compare/d3311e3ee2882cfa14e5d4f46385e0d92e5c3b30ae7a3e8729a6cbce20de48b9...main --jq '.commits[].commit.message, .files[].filename'
 ```
 
 - 取り込むのは、テンプレートの `main` にマージされたものだけです。開いたままのプルリクエストは、まだルールではありません。
