@@ -1,10 +1,10 @@
 # Listening test of the voice
 
-Make the same sentences on the screen of VOICEVOX, without and with adjustment, and compare them by ear. This shows whether adjusting is worth it, and which adjustments work, before any code is written.
+Make the same sentences with VOICEVOX, without and with adjustment, and compare them by ear. This shows whether adjusting is worth it, and which adjustments work, before any code is written.
 
-- **Who does it:** the user. They agree to the terms, work on the screen, and judge what is better. If the agent installs VOICEVOX, it gets the user's permission first.
-- **What the agent does:** mix the order for listening, and put the results into the table. It does not decide which one is better.
-- **Time limit:** 90 minutes in all, without the waiting time of the installation. When the limit is reached, stop even in the middle, and record what there is.
+- **What the user does:** agree to the terms, choose the voice, listen, and judge what is better. If the agent installs VOICEVOX, it gets the user's permission first.
+- **What the agent does:** make the audio, adjust it, mix the order for listening, and put the results into the table. It does not decide which one is better. It cannot hear, so it can only check the values of the readings, the accents, the pauses, and the lengths.
+- **Time limit for the user:** 30 minutes in all, without the waiting time of the installation. When the limit is reached, stop even in the middle, and record what there is.
 
 ## The sentences
 
@@ -26,14 +26,13 @@ DDRは、1秒に何回も、足で矢印を踏むゲームです。
 
 ## Steps
 
-1. **Prepare (10 minutes):** if VOICEVOX is not installed, install it from the official site. If terms appear at the first start, read them and decide whether to agree. Look up its version in 「ヘルプ」 (help) on the screen or in the name of the downloaded file, and record it. Put the four sentences above into a text file, and load it.
-2. **Choose a voice (10 minutes):** play only sentence 2 with each candidate, without adjustment, and choose one. The candidates are in [the table of the README](../README.md#the-voice-characters).
-3. **Make the audio without adjustment (5 minutes):** export the four sentences with the chosen voice, and change nothing.
-4. **Make the audio with adjustment (up to 10 minutes for a sentence, 40 in all):** correct the reading, the accent, the pauses, the speed, and the intonation, in this order. Do not change the volume, because louder audio tends to sound better. After the export, record the minutes it took.
-5. **Mix the order:** for each sentence, the agent copies the two files under the names `A` and `B`. It does not tell which one is adjusted until the judgment is done.
-6. **Take a break:** wait for more than 15 minutes, because right after adjusting you are used to the difference. This time does not count towards the limit.
-7. **Listen (15 minutes):** on the device that you usually watch videos on, and at the same volume, listen to `A` and `B` of each sentence twice. Fill in the table.
-8. **Check the answers (10 minutes):** see which one was adjusted, and apply the table of decisions below.
+1. **Prepare (user, 10 minutes):** if VOICEVOX is not installed, install it from the official site. If terms appear at the first start, read them and decide whether to agree. The agent looks up the version and records it.
+2. **Choose a voice (user, 10 minutes):** play only sentence 2 with each candidate, without adjustment, and choose one. The candidates are in [the table of the README](../README.md#the-voice-characters).
+3. **Make the audio without adjustment (agent):** make the four sentences with the chosen voice, and change nothing. If the user has already exported them from the screen, use those.
+4. **Make the audio with adjustment (agent):** through the API of the engine of VOICEVOX, correct the reading, the accent, the pauses, the speed, and the intonation, in this order. Do not change the volume, because louder audio tends to sound better. Record the changed values.
+5. **Mix the order (agent):** for each sentence, copy the two files under the names `A` and `B`, and also make one file that plays them all in a row. Until the judgment is done, write neither which one is adjusted nor the values that give it away, not to the user and not in the issue.
+6. **Listen (user, 10 minutes):** on the device that you usually watch videos on, and at the same volume, listen to `A` and `B` of each sentence. One line is enough as an answer, such as "1 is A, 2 is the same, 3 is B, 4 is A. Not good enough for a video: A of 4". Add a reason if you have one.
+7. **Check the answers (agent):** write into the table which one was adjusted, apply the table of decisions below, and show the result to the user.
 
 ## Table for the record
 
@@ -45,14 +44,14 @@ Write the results into a comment of the issue of the listening test.
 | Version of VOICEVOX | |
 | Chosen voice and style | |
 | Device used for listening | |
-| Time it took in all | |
+| Time the user spent | |
 
-| Sentence | Easier to listen to (A / B / same) | Reason | Good enough for a video as it is (A / B) | Which one is adjusted | Minutes for adjusting | What was changed |
-|---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
-| 3 | | | | | | |
-| 4 | | | | | | |
+| Sentence | Easier to listen to (A / B / same) | Reason | Good enough for a video as it is (A / B) | Which one is adjusted | What was changed |
+|---|---|---|---|---|---|
+| 1 | | | | | |
+| 2 | | | | | |
+| 3 | | | | | |
+| 4 | | | | | |
 
 Under "What was changed", write which of the reading, the accent, the pauses, the speed, and the intonation were changed, and their values.
 
@@ -69,6 +68,6 @@ With one voice and four sentences, the result is only a rough idea. The user mak
 
 ## Where the files go
 
-- Keep the audio files and the project file of VOICEVOX in a folder outside this repository. Put them neither into the repository nor into an issue.
-- The project file keeps the results of the adjustment, so do not delete it.
+- Keep the audio files, the files with the adjusted values, and the project file of VOICEVOX in a folder outside this repository. Put them neither into the repository nor into an issue.
+- The files with the values and the project file keep the results of the adjustment, so do not delete them.
 - When the audio is used in a video, write the credit as [the terms](../README.md#terms-of-voicevox) say.
