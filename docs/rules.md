@@ -25,6 +25,7 @@ Agents read `AGENTS.md` every time, so a rule that they must follow is there too
 | Write requirements that can be judged, with a reason, and count the nine indicators | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
 | When all open work waits for something outside the project, review the requirements and propose what to do next | [`refine-requirements`](../.claude/skills/refine-requirements/SKILL.md) |
 | When the user has to fill in a web page, give a link that fills in what the site supports, and say what is left to enter by hand | [Links to web pages](#links-to-web-pages) |
+| In an answer to the user, write each issue and pull request as a link, and not only as a number | [Links to web pages](#links-to-web-pages) |
 | Record bugs, features, and later work as issues with a type | [`track-work`](../.claude/skills/track-work/SKILL.md) |
 | Every repository goes through the Agent Dispatcher. Where it does not watch yet, ask for the registration, and go on yourself until then | [Registration with the Dispatcher](#registration-with-the-dispatcher) |
 | Where the Agent Dispatcher watches, hand work over to it unless a session has to do it, and put work that follows other work in order with "blocked by" | [What to hand over to the Dispatcher](#what-to-hand-over-to-the-dispatcher) |
@@ -328,6 +329,12 @@ When the user has to fill in a web page, such as the one that creates a token, a
 - Say what is left to enter by hand.
 - Never put a secret or personal data in a link.
 
+**In an answer to the user, write each issue and pull request as a link every time,** and not only as a number. With a number alone, they have to search for it on GitHub before they can open it.
+
+- This also holds in tables and lists.
+- When you ask the user to check or answer something, link the comment itself that they should read.
+- Leave the link out only in a text of one short line, such as a notification on a phone.
+
 ## 2. Pull requests
 
 - `main` changes only through pull requests, and only when the checks have passed.
@@ -513,10 +520,10 @@ When the same mistake happens twice, first look for a test or a setting that pre
 
 Other projects bring their rules to the template too. A session looks for them when it starts, once a day while it goes on, and before a release. It does not have to look before each task.
 
-Taken in up to this commit of the template: `cd9b0508936d1a925f6c70bcf1cda7906e2752dbb07c94ad20f3f86b5706a597`
+Taken in up to this commit of the template: `78cef17da2a0e213fe37d970f1b0eca4fe05898bcfe768413834bf9f2d00ac91`
 
 ```sh
-gh api repos/sa-kei728/AgentDevelopment/compare/cd9b0508936d1a925f6c70bcf1cda7906e2752dbb07c94ad20f3f86b5706a597...main --jq '.commits[].commit.message, .files[].filename'
+gh api repos/sa-kei728/AgentDevelopment/compare/78cef17da2a0e213fe37d970f1b0eca4fe05898bcfe768413834bf9f2d00ac91...main --jq '.commits[].commit.message, .files[].filename'
 ```
 
 **A message about a change:** the session of the template tells the other sessions right after a rule has changed. Take the change in at once, and finish work that you have begun first only when it is almost done. The same holds for what the session of the Agent Dispatcher tells you, such as a new way to use it. The user agreed on it for all repositories, so go on without a question until your pull request is merged, under the [usual conditions](#what-to-ask-the-user) for a merge.
