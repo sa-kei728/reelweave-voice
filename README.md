@@ -29,7 +29,7 @@ The voice and its length for each sentence. Only the speed and the pause between
 
 | To decide | How to decide it |
 |---|---|
-| Values of the tuning that suit Japanese | Start from the provisional values in the [requirements](docs/requirements.md), and decide with the sample made by hand and the research "Tuning of synthetic Japanese speech" |
+| Values of the tuning that suit Japanese | Start from the provisional values in the [requirements](docs/requirements.md), and decide with the sample made by hand. The [survey of papers](https://github.com/sa-kei728/reelweave-research/blob/main/knowledge/voicevox-comfort.md) (in Japanese) is a guide |
 | Engines other than VOICEVOX | The listening test had no sentence that a video could not use, so go on with VOICEVOX. If the sample has one, try AivisSpeech first |
 
 ## Rules for a wrapper
