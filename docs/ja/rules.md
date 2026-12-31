@@ -25,6 +25,7 @@
 | 要求は、理由を付け、合否を決められる形で書く。9つの指標を数える | [`refine-requirements`](../../.claude/skills/refine-requirements/SKILL.md) |
 | 残りの作業がすべて外の都合を待つときは、要求を見直し、次にできることを提案する | [`refine-requirements`](../../.claude/skills/refine-requirements/SKILL.md) |
 | 利用者がWebの画面に入力するときは、サイトが対応する項目を入力済みにしたリンクを渡し、手で入力する残りを伝える | [Webの画面へのリンク](#webの画面へのリンク) |
+| 利用者への返信では、issueとプルリクエストを番号だけで書かず、リンクにする | [Webの画面へのリンク](#webの画面へのリンク) |
 | 不具合、機能、後でやることは、型を付けたissueに記録する | [`track-work`](../../.claude/skills/track-work/SKILL.md) |
 | どのリポジトリも、実装はAgent Dispatcherを通す。まだ監視されていなければ登録を依頼し、それまでは自分で進める | [Dispatcherへの登録](#dispatcherへの登録) |
 | Agent Dispatcherが監視するリポジトリでは、セッションがする理由のない作業はDispatcherに任せる。続きの作業は「blocked by」で順番を指定する | [Dispatcherに任せる作業](#dispatcherに任せる作業) |
@@ -328,6 +329,12 @@ OSSには、エージェントが書いた報告や変更が多く届き、保�
 - 手で入力する残りを伝えます。
 - 秘密の情報や個人情報は、リンクに入れません。
 
+**利用者への返信でissueやプルリクエストに触れるときは、毎回リンクにします。** 番号だけを書くと、利用者はGitHubで探さないと開けません。
+
+- 表や箇条書きの中でも同じです。
+- 確認か返事を頼むときは、読んでほしいコメントへの直接のリンクにします。
+- リンクを省くのは、スマートフォンへの通知のような短い1行の文だけです。
+
 ## 2. プルリクエスト
 
 - `main` への変更は、必ずプルリクエストで行い、チェックが通ってからマージします。
@@ -513,10 +520,10 @@ python3 scripts/setup_github.py --check  # 比べるだけで、何も変えな�
 
 テンプレートにはほかのプロジェクトからもルールが加わります。セッションは、始めたとき、続いている間は1日に1回、リリースの前に、新しいものがないかを確認します。タスクごとに確認する必要はありません。
 
-取り込みが済んでいるテンプレートのコミット: `cd9b0508936d1a925f6c70bcf1cda7906e2752dbb07c94ad20f3f86b5706a597`
+取り込みが済んでいるテンプレートのコミット: `78cef17da2a0e213fe37d970f1b0eca4fe05898bcfe768413834bf9f2d00ac91`
 
 ```sh
-gh api repos/sa-kei728/AgentDevelopment/compare/cd9b0508936d1a925f6c70bcf1cda7906e2752dbb07c94ad20f3f86b5706a597...main --jq '.commits[].commit.message, .files[].filename'
+gh api repos/sa-kei728/AgentDevelopment/compare/78cef17da2a0e213fe37d970f1b0eca4fe05898bcfe768413834bf9f2d00ac91...main --jq '.commits[].commit.message, .files[].filename'
 ```
 
 **変更の連絡を受けたとき**: テンプレートのセッションは、ルールが変わるとすぐに、ほかのセッションへ連絡します。連絡を受けたら、すぐに取り込みます。進めている作業を先に終えるのは、もうすぐ終わるときだけです。Agent Dispatcherの新しい使い方など、Dispatcherのセッションからの連絡も同じです。利用者がすべてのリポジトリについて了承しているので、マージの[いつもの条件](#利用者に聞くこと)を満たせば、プルリクエストのマージまで聞かずに進めます。
