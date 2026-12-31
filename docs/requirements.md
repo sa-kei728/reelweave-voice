@@ -2,7 +2,7 @@
 
 [日本語](ja/requirements.md)
 
-A rough draft written from the results of the listening test. The owner of the repository accepted it on 2026-12-30 ([D-12](decisions/D-12.md), in Japanese). [Decided] is what the owner of the repository decided, [result] is what the listening test showed, and [guess] is what nobody has checked yet. Only the draft was accepted: guesses and provisional numbers are not known to be right until the sample made by hand has checked them. No code is written until the owner has seen the sample made by hand and decided to go on ([D-2 of reelweave-core](https://github.com/sa-kei728/reelweave-core/blob/main/docs/decisions/D-2.md), in Japanese).
+A rough draft written from the results of the listening test. The owner of the repository accepted it on 2026-12-30 ([D-12](decisions/D-12.md), in Japanese). [Decided] is what the owner of the repository decided, [result] is what the listening test showed, [research] is what the survey of papers showed, and [guess] is what nobody has checked yet. Only the draft was accepted: guesses and provisional numbers are not known to be right until the sample made by hand has checked them. No code is written until the owner has seen the sample made by hand and decided to go on ([D-2 of reelweave-core](https://github.com/sa-kei728/reelweave-core/blob/main/docs/decisions/D-2.md), in Japanese).
 
 ## Concept
 
@@ -31,6 +31,19 @@ One voice, Zundamon (normal), four sentences, and one listener: this is only an 
 - [Guess] What helped in sentence 3 is the pause where one sentence ends and the next begins. Only sentence 3 has a "。" in the middle. The accents and the intonation were changed at the same time, so this is not checked yet.
 - Sentence 4 became harder to listen to with shorter pauses, stronger intonation, and a rising end. Which of them caused it is not known.
 
+## What the survey of papers showed
+
+These are the conclusions of the [survey](https://github.com/sa-kei728/reelweave-research/blob/main/knowledge/voicevox-comfort.md) in `reelweave-research` (in Japanese) that matter for the requirements. It found no paper that measured directly how pleasant synthetic Japanese speech is, and no listening experiment with the voices of VOICEVOX. The conclusions are carried over from papers that measured other things, such as naturalness, so listening decides in the end.
+
+| Item | What the papers say | Effect on the requirements |
+|---|---|---|
+| Speed | Around 8 morae per second, without the pauses, is natural. 7 and 9 were not tested | The 1.2 of REQ-003 is around this speed. No change |
+| Accents and the boundaries of phrases | Speech sounds more natural when mistakes are corrected | A person can still set them (REQ-006). Whether to use the accents in the terms and readings is not decided yet |
+| Length of pauses | The effect is small unless the length is extreme | REQ-004 stays a "should", and the sample checks it |
+| Intonation, pitch, and the length of each sound | No good value can be chosen | Keep the defaults (REQ-005) |
+
+For the four sentences of the listening test (123 morae in total), Zundamon (normal) speaks about 7.0 morae per second with the defaults, and about 8.4 with a speed of 1.2. A speed of about 1.15 gives 8. This was calculated from the lengths of the sounds that VOICEVOX 0.26.3 gave, without the pauses and the silence at both ends. The sentences differ a lot: from 5.5 to 7.3 with the defaults.
+
 ## Requirements
 
 A number marked "provisional" was chosen with few sentences. The script of the sample decides it.
@@ -39,9 +52,9 @@ A number marked "provisional" was chosen with few sentences. The script of the s
 |---|---|---|---|
 | REQ-001 | For each sentence of the script, give an audio file with the number of the sentence and the real length | The subtitles and the picture follow the length of the voice | Must |
 | REQ-002 | Use one speed for each speaker, for all sentences | [Result] It helped most. [Guess] It is enough without a value for each sentence. The listening test used 1.15 for sentence 3, and 1.2 for the others | Must |
-| REQ-003 | When the settings of the voice have no speed, use 1.2 (provisional) for Zundamon (normal), and the default of VOICEVOX for other voices | Zundamon speaks rather slowly by default | Must |
-| REQ-004 | When "。", "！", or "？" stands in the middle of one numbered sentence, make the pause after it 0.75 s (provisional, before it is divided by the speed) | [Guess] It is why sentence 3 became easier to listen to | Should |
-| REQ-005 | When a person says nothing else, change nothing from the defaults of VOICEVOX but the readings, the speed, and the pause between sentences | [Result] Sentence 4 became harder to listen to with more tuning | Must |
+| REQ-003 | When the settings of the voice have no speed, use 1.2 (provisional) for Zundamon (normal), and the default of VOICEVOX for other voices | Zundamon speaks rather slowly by default. [Research] 1.2 is about 8.4 morae per second, around the speed that is said to be natural | Must |
+| REQ-004 | When "。", "！", or "？" stands in the middle of one numbered sentence, make the pause after it 0.75 s (provisional, before it is divided by the speed) | [Guess] It is why sentence 3 became easier to listen to. [Research] The length of pauses has a small effect, so the sample checks it | Should |
+| REQ-005 | When a person says nothing else, change nothing from the defaults of VOICEVOX but the readings, the speed, and the pause between sentences | [Result] Sentence 4 became harder to listen to with more tuning. [Research] The papers give no good value for intonation and pitch | Must |
 | REQ-006 | A person can set the reading, accents, pauses, speed, and intonation of each sentence | A person corrects the sentences that the automatic values do not suit | Must |
 | REQ-007 | When terms and readings are given, speak with these readings | Terms of games are easily read wrongly | Must |
 | REQ-008 | On request, also make the same sentence without tuning | Whether the tuning helps can be compared by ear at any time | Must |
@@ -58,7 +71,7 @@ A number marked "provisional" was chosen with few sentences. The script of the s
 | To check | What to look at | What the result decides |
 |---|---|---|
 | 1. For how many sentences is the speed enough? | The number of sentences corrected by hand, and of all sentences | Whether to build this part |
-| 2. Is a speed of 1.2 for all sentences too fast when listening for longer? | The impression after listening to the whole 60 to 90 s | The value of REQ-003, and whether the one value of REQ-002 is enough |
+| 2. Is a speed of 1.2 for all sentences too fast when listening for longer? | The impression after listening to the whole 60 to 90 s. If it is too fast, compare it with about 1.15, which gives 8 morae per second | The value of REQ-003, and whether the one value of REQ-002 is enough |
 | 3. Does the pause between sentences alone make it easier to listen to? | A comparison of only the speed with the speed and the pause | Whether REQ-004 becomes a must or is dropped |
 | 4. What was corrected by hand? | The numbers for readings, accents, pauses, and intonation | Which tuning becomes automatic, and the form of REQ-006 |
 
@@ -67,11 +80,13 @@ A number marked "provisional" was chosen with few sentences. The script of the s
 | To decide | How to decide it |
 |---|---|
 | The provisional numbers | Results 2 and 3 of the sample |
+| Whether to use the accents written in the terms and readings | Ask the owner of the repository. The shape of the data in core has them, but REQ-007 asks only for the readings |
+| The speed of voices other than Zundamon (normal) | When a second voice is used. Measure its speed without the pauses, and compare by ear the value that gives around 8 morae per second with the default |
 | Where and how a person writes what they set | When the first two parts are connected. If the shape of the data changes, open an issue in core |
 | Which one gives way when the voice is longer than the scene | It is among the open points of core. Count it in the sample |
 | Whether the feeling in the script is used for the voice | Look at the sentences corrected by hand in the sample |
 
-## Indicators (2026-12-30)
+## Indicators (2026-12-31)
 
 These numbers are only about the writing, and do not prove that the requirements are right. No feature exists yet, so acceptance conditions and tests were not counted.
 
@@ -83,4 +98,4 @@ These numbers are only about the writing, and do not prove that the requirements
 | Requirements that can pass or fail | 12 / 12 |
 | Provisional numbers that say how they are decided | 2 / 2 |
 | The nine quality characteristics, and the table of what goes wrong | Not counted. To be done after the first feature is chosen |
-| Open contradictions | 0. Compared with the README, and the shape of the data in core |
+| Open contradictions | 1. What to do with the accents in the terms and readings of core. Compared with the README, and the shape of the data in core |

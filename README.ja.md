@@ -29,7 +29,7 @@
 
 | 決めること | どうやって決めるか |
 |---|---|
-| 日本語に合う調整の値 | [要求](docs/ja/requirements.md)の仮の値から始め、手作りの見本と、調査「日本語の合成音声の調整」で決める |
+| 日本語に合う調整の値 | [要求](docs/ja/requirements.md)の仮の値から始め、[論文の調査](https://github.com/sa-kei728/reelweave-research/blob/main/knowledge/voicevox-comfort.md)を手がかりに、手作りの見本で決める |
 | VOICEVOX以外のエンジン | 聞き比べでは、動画に使えない文がなかったので、VOICEVOXのまま進める。見本で使えない文が出たら、AivisSpeechから試す |
 
 ## Wrapperとしての決まり
